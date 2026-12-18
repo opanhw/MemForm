@@ -27,7 +27,7 @@
 
 
   <!-- TODO: Replace with your paper title and authors -->
-  <title>FiNE: Fine-grained Neuron-level Model Editing for Reliable and Safe LLMs - Xun Yang, Haowen Pan, Xiaozhi Wang, Yixin Cao, Juanzi Li, Meng Wang</title>
+  <title>MemForm: Benchmarking Memory Formation Poisoning in LLM Agents - Haowen Pan, Pengyang Shao, Yunshan Ma, Yanzheng Jin, Naixin Zhai, Xiang Wang, Xun Yang</title>
   
   <!-- Favicon and App Icons -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
@@ -146,31 +146,30 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">FiNE: Fine-grained Neuron-level Model Editing for Reliable and Safe LLMs</h1>
+            <h1 class="title is-1 publication-title">MemForm: Benchmarking Memory Formation Poisoning in LLM Agents</h1>
             <div class="is-size-5 publication-authors">
               <!-- TODO: Replace with your paper authors and their personal links -->
               <span class="author-block">
+                <a href="https://opanhw.github.io/" target="_blank">Haowen Pan</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://shaopengyang.github.io/" target="_blank">Pengyang Shao</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://mysbupt.github.io/" target="_blank">Yunshan Ma</a><sup>3</sup>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=HuJSpRAAAAAJ" target="_blank">Yanzheng Jin</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://nxzhai.github.io/" target="_blank">Naixin Zhai</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://xiangwang1223.github.io/" target="_blank">Xiang Wang</a><sup>1</sup>,</span>
+                  <span class="author-block">
                 <a href="https://sites.google.com/site/xunyangprofile/" target="_blank">Xun Yang</a><sup>1</sup>,</span>
-                <span class="author-block">
-                  <a href="https://opanhw.github.io/" target="_blank">Haowen Pan</a><sup>1</sup>,</span>
-                  <span class="author-block">
-                    <a href="https://bakser.github.io/" target="_blank">Xiaozhi Wang</a><sup>2</sup>
-                  </span>
-                  <span class="author-block">
-                    <a href="https://taominer.github.io/" target="_blank">Yixin Cao</a><sup>3</sup>,</span>
-                    <span class="author-block">
-                      <a href="https://keg.cs.tsinghua.edu.cn/persons/ljz/" target="_blank">Juanzi Li</a><sup>2</sup>,</span>
-                      <span class="author-block">
-                        <a href="https://sites.google.com/view/meng-wang/home" target="_blank">Meng Wang</a><sup>4</sup>
-                      </span>
                   </div>
 
                   <div class="is-size-5 publication-authors">
                     <!-- TODO: Replace with your institution and conference/journal info -->
                     <span class="author-block"><sup>1</sup>University of Science and Technology of China<br>
-                      <sup>2</sup>Department of Computer Science and Technology, BNRist, Tsinghua University<br>
-                      <sup>3</sup>School of Computer Science, Fudan University<br>
-                      <sup>4</sup>Hefei University of Technology
+                      <sup>2</sup>National University of Singapore<br>
+                      <sup>3</sup>Singapore Management University
                     </span>
                   </div>
 
@@ -178,7 +177,7 @@
                     <div class="publication-links">
                          <!-- TODO: Update with your arXiv paper ID -->
                       <span class="link-block">
-                        <a href="static/pdfs/manuscript.pdf" target="_blank"
+                        <a href="https://arxiv.org/pdf/2610.14431" target="_blank"
                         class="external-link button is-normal is-rounded is-dark">
                         <span class="icon">
                           <i class="fas fa-file-pdf"></i>
@@ -187,20 +186,9 @@
                       </a>
                     </span>
 
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementFile.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
                   <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/opanhw/fine-unified-editing-code" target="_blank"
+                    <a href="https://github.com/opanhw/memform-code" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
@@ -224,8 +212,8 @@
         </p>
         <br>
         <p>
-            Overview of FiNE. FiNE is a unified neuron-level model editing framework that localizes concept-relevant neurons in the FFN layers of LLMs and updates only the corresponding neuron weights. In knowledge editing, FiNE-K identifies neurons associated with a specific factual association and edits them to update the target object while preserving unrelated knowledge. In safety editing, FiNE-S locates neurons that distinguish unsafe and safe responses, then performs a two-step edit to suppress harmful behavior and refine the model toward safe, coherent outputs. By sharing the same locate-then-edit formulation, FiNE supports both reliable knowledge updating and safety enhancement in a fine-grained and interpretable manner.
-          </p>
+Motivation and overview of MemForm. (a) Poisoning memory formation can alter behavior. (b) Existing evaluations lack a common protocol for controlled comparison across formation interfaces. (c) MemForm pairs clean and poisoned conditions across five interfaces with controls.
+        </p>
       </div>
     </div>
   </section>
@@ -240,7 +228,7 @@
         <div class="content has-text-justified">
           <!-- TODO: Replace with your paper abstract -->
           <p>
-            The rapid advancement of Large Language Models (LLMs) has underscored the need for editing techniques that enhance both the reliability and safety of model outputs. While prior locate-then-edit methods, such as ROME, achieve factual correction via causal tracing, they often overlook the internal structure of Feed-Forward Networks (FFNs) and the relational context among edited concepts, leading to brittle or incomplete updates. To address these limitations, we propose FiNE (Fine-grained Neuron-level Editing), a unified locate-then-edit framework that performs gradient-free localization and fine-grained parameter adjustment within FFNs. FiNE introduces a theoretically grounded contribution score, which can be interpreted as an efficient variant of gradient-based methods, to identify concept-relevant neurons. It further employs a composite loss to balance editing accuracy, model consistency, and output diversity. We instantiate FiNE for two complementary applications, knowledge editing (FiNE-K) and safety editing (FiNE-S), which together demonstrate the versatility of the framework. Extensive experiments on the KnowEdit and SafeEdit benchmarks show that FiNE achieves superior precision, robustness, and efficiency with minimal disruption to the model’s general behavior. These results highlight the effectiveness and scalability of fine-grained neuron editing as a unified approach to building more reliable and safer LLMs.
+            Long-term memory enables LLM agents to learn from past interactions but exposes memory formation to adversarial influence. Existing studies primarily organize memory poisoning by attack channels, corruption patterns, or lifecycle stages, leaving formation interfaces insufficiently characterized. We formulate Memory Formation Poisoning as adversarial manipulation of the interfaces through which persistent agent memory is produced and committed, and introduce MemForm, a controlled diagnostic benchmark covering five interfaces: Content, Evidence, Scope, Selection, and Path Poisoning. We introduce Selection and Path Poisoning as controlled intervention categories that isolate retention and consolidation order effects, respectively. Each category pairs clean and poisoned conditions with interface-specific controls. Evaluations across six LLMs and two response formats reveal broad susceptibility at all five interfaces under the evaluated memory protocols and implementations. Crucially, authentic experiences with successful outcomes do not guarantee reliable behavior after memory formation: changes to contextual support, retention, or consolidation order can induce undesirable downstream behavior. In particular, consolidation order can alter behavior even with identical retained experiences, depending on the memory formation procedure. Additional analyses show that interface applicability depends on memory architecture and that Path Poisoning susceptibility depends on the updater. The evaluated defenses provide incomplete mitigation that varies by interface. These findings motivate protecting both what is committed to persistent memory and how memory is formed from experiences.
           </p>
         </div>
       </div>
